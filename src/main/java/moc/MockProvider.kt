@@ -13,11 +13,19 @@ class MockProvider : LLMProvider {
         messages: List<Message>,
         availableTools: List<ToolDefinition>
     ): Message? {
+        // 如果工具列表为空，说明这是引擎发起的 Phase 1: Thinking 阶段
+        if (availableTools.isEmpty()) {
+            return Message(
+                Role.ASSISTANT,
+                "【推理中】目标是检查文件。我不能直接盲猜，我需要先调用 bash 工具执行 ls 命令，看看当前目录下有什么，然后再做定夺。"
+            )
+        }
+
         turn++
         return if (turn == 1) {
             Message(
                 role = Role.ASSISTANT,
-                content = "让我来看看当前目录下有什么文件。",
+                content = "我要执行我刚才计划的步骤了。",
                 toolCalls = listOf(
                     ToolCall(
                         id = "call_123",

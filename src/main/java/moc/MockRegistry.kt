@@ -7,7 +7,9 @@ import internal.tools.ToolsRegistry
 
 class MockRegistry : ToolsRegistry {
     override fun getAvailableTools(): List<ToolDefinition> {
-        return emptyList()
+        return listOf(
+            ToolDefinition("bash", "","")
+        )
     }
 
     override fun execute(call: ToolCall): ToolResult {
